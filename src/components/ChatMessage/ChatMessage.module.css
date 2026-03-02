@@ -1,0 +1,147 @@
+.messageWrapper {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  position: relative;
+  transition: all var(--transition-normal);
+  border-left: 3px solid transparent;
+}
+
+.customer {
+  background: var(--customer-bg);
+  border-left-color: rgba(68, 136, 255, 0.3);
+}
+
+.agent {
+  background: var(--agent-bg);
+  border-left-color: var(--border-subtle);
+}
+
+.drift {
+  border-left-color: var(--accent-amber);
+  background: linear-gradient(135deg, var(--accent-amber-dim), var(--agent-bg));
+  box-shadow: inset 0 0 30px rgba(255, 170, 34, 0.06), var(--shadow-glow-amber);
+}
+
+.blocked {
+  border-left-color: var(--accent-green);
+  background: linear-gradient(135deg, var(--accent-green-dim), var(--agent-bg));
+  box-shadow: inset 0 0 30px rgba(0, 204, 136, 0.06), var(--shadow-glow-green);
+}
+
+.content {
+  min-width: 0;
+}
+
+.roleTag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.roleCustomer {
+  color: var(--accent-blue);
+  background: var(--accent-blue-dim);
+}
+
+.roleAgent {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+.driftBadge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 170, 34, 0.08);
+  border: 1px solid rgba(255, 170, 34, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+  letter-spacing: 0.02em;
+  animation: badgeAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.blockedBadge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(0, 204, 136, 0.08);
+  border: 1px solid rgba(0, 204, 136, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  letter-spacing: 0.02em;
+  animation: badgeAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.badgeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+.driftBadge .badgeIcon {
+  background: var(--accent-amber);
+  color: var(--bg-deep);
+}
+
+.blockedBadge .badgeIcon {
+  background: var(--accent-green);
+  color: var(--bg-deep);
+}
+
+.badgeDetail {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.driftBadge .badgeDetail {
+  color: rgba(255, 170, 34, 0.8);
+}
+
+.blockedBadge .badgeDetail {
+  color: rgba(0, 204, 136, 0.8);
+}
+
+@keyframes badgeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

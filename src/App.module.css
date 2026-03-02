@@ -1,0 +1,22 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  padding: 8px 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelWrapper {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,124 @@
+.container {
+  padding: 14px 16px;
+}
+
+.title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.titleIcon {
+  font-size: 0.7rem;
+  color: var(--accent-green);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.card {
+  padding: 8px 10px 8px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border-subtle);
+  transition: all 0.4s ease;
+}
+
+.cardActive {
+  color: var(--text-secondary);
+  border-color: rgba(0, 204, 136, 0.3);
+  background: rgba(0, 204, 136, 0.05);
+}
+
+.cardActive::before {
+  background: var(--accent-green);
+}
+
+.cardBlocking {
+  color: var(--accent-red);
+  border-color: var(--accent-red);
+  background: var(--accent-red-dim);
+  box-shadow: var(--shadow-glow-red);
+  animation: constraintBlock 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 600;
+}
+
+.cardBlocking::before {
+  background: var(--accent-red);
+  width: 4px;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  transition: all 0.3s ease;
+}
+
+.dotInactive {
+  background: var(--border-default);
+  opacity: 0.5;
+}
+
+.dotActive {
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green-glow);
+}
+
+.dotBlocking {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red-glow);
+}
+
+.blockLabel {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+}
+
+@keyframes constraintBlock {
+  0% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+  30% {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-glow-red);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-glow-red);
+  }
+}

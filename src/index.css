@@ -1,68 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --bg-deep: #050509;
+  --bg-base: #0a0a12;
+  --bg-surface: #0e0e18;
+  --bg-elevated: #14142a;
+  --bg-card: #181830;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --text-primary: #e4e4ec;
+  --text-secondary: #9898b0;
+  --text-muted: #5c5c74;
+
+  --accent-red: #ff4466;
+  --accent-red-dim: rgba(255, 68, 102, 0.12);
+  --accent-red-glow: rgba(255, 68, 102, 0.35);
+
+  --accent-green: #00cc88;
+  --accent-green-dim: rgba(0, 204, 136, 0.12);
+  --accent-green-glow: rgba(0, 204, 136, 0.35);
+
+  --accent-amber: #ffaa22;
+  --accent-amber-dim: rgba(255, 170, 34, 0.12);
+  --accent-amber-glow: rgba(255, 170, 34, 0.35);
+
+  --accent-blue: #4488ff;
+  --accent-blue-dim: rgba(68, 136, 255, 0.12);
+
+  --customer-bg: rgba(255, 255, 255, 0.02);
+  --agent-bg: rgba(255, 255, 255, 0.01);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-glow-red: 0 0 16px var(--accent-red-glow), 0 0 32px rgba(255, 68, 102, 0.1);
+  --shadow-glow-green: 0 0 16px var(--accent-green-glow), 0 0 32px rgba(0, 204, 136, 0.1);
+  --shadow-glow-amber: 0 0 16px var(--accent-amber-glow), 0 0 32px rgba(255, 170, 34, 0.1);
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  color-scheme: dark;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+#root {
+  height: 100%;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  a:hover {
-    color: #747bff;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  button {
-    background-color: #f9f9f9;
-  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes blockFlash {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.04); }
+  40% { transform: scale(1); }
+  100% { transform: scale(1); }
 }

@@ -1,0 +1,140 @@
+.strip {
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, rgba(10, 10, 20, 0.98) 100%);
+  border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  min-height: 88px;
+  position: relative;
+}
+
+.conceptArea {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  min-width: 0;
+}
+
+.conceptText {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 900px;
+  animation: conceptFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.conceptQuote {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.conceptEmpty {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nextBtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 8px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nextBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.nextBtn:active {
+  transform: scale(0.97);
+}
+
+.nextBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.autoPlayToggle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle {
+  width: 36px;
+  height: 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  position: relative;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.toggleActive {
+  background: var(--accent-green-dim);
+  border-color: var(--accent-green);
+}
+
+.toggleKnob {
+  width: 14px;
+  height: 14px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all var(--transition-fast);
+}
+
+.toggleKnobActive {
+  left: 18px;
+  background: var(--accent-green);
+}
+
+.keyHint {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+@keyframes conceptFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

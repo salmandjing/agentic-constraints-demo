@@ -1,0 +1,97 @@
+.container {
+  padding: 14px 16px;
+}
+
+.title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.titleIcon {
+  font-size: 0.7rem;
+  color: var(--accent-red);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barLabel {
+  flex-shrink: 0;
+  width: 100px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-align: right;
+  font-weight: 400;
+}
+
+.barTrack {
+  flex: 1;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.barFillHigh {
+  background: rgba(0, 204, 136, 0.5);
+}
+
+.barFillMed {
+  background: rgba(255, 170, 34, 0.6);
+}
+
+.barFillLow {
+  background: rgba(255, 68, 102, 0.6);
+}
+
+.barFillCritical {
+  background: rgba(255, 34, 68, 0.7);
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+.barValue {
+  flex-shrink: 0;
+  width: 32px;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-align: right;
+  font-weight: 400;
+}
+
+.barValueLow {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.contextNote {
+  margin-top: 8px;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-align: center;
+  opacity: 0.5;
+}
